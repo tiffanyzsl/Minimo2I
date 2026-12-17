@@ -540,4 +540,42 @@ public class JuegoService {
             this.status = status;
         }
     }
+
+    //Minimo 2
+
+    @GET
+    @Path("forum")
+    @ApiOperation(value = "Consultar mensajes del foro", response = Forum.class, responseContainer = "List")
+    @ApiResponses({@ApiResponse(code = 200, message = "Lista de mensajes")})
+    public Response getForum() {
+        System.out.println("GET /forum recibido");
+        List<Forum> mensajes = new ArrayList<>();
+        mensajes.add(new Forum("Hola", "Laia", "2026-12-17"));
+        mensajes.add(new Forum("Hola", "Pau", "2026-12-17"));
+        return Response.ok(new GenericEntity<List<Forum>>(mensajes) { }).build();
+    }
+
+    public static class Forum {
+        private String message;
+        private String user;
+        private String date;
+
+        public Forum() {
+        }
+
+        public Forum (String message, String user, String date) {
+            this.message = message;
+            this.user = user;
+            this.date = date;
+        }
+
+        public String getMessage() { return message; }
+        public void setMessage(String message) { this.message = message; }
+
+        public String getUser() { return user; }
+        public void setUser(String user) { this.user = user; }
+
+        public String getDate() { return date; }
+        public void setDate(String date) { this.date = date; }
+    }
 }
